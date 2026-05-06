@@ -2,14 +2,46 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+    // создаю отделы с сотрудниками
+        EmployeeBook employeeBook = new EmployeeBook();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        employeeBook.addEmployee("Иванов Иван Иванович",1,50_000);
+        employeeBook.addEmployee("Петров Петр Петрович",2,60_000);
+        employeeBook.addEmployee("Сидоров Сидр Сидорович",3,70_000);
+        employeeBook.addEmployee("Грачев Олег Иванович",1,80_000);
+        employeeBook.addEmployee("Попугаев Даниил Васильевич",2,90_000);
+
+        System.out.println("Вывод информации о сотрудниках:");
+        employeeBook.printAllEmployees();
+
+        System.out.println("Вывод информации о отделах:");
+        employeeBook.printAllDepartmen();
+
+        System.out.println("Вывод информации о отделах по ID № 1:");
+        employeeBook.printAllDepartmenId(1);
+
+        System.out.println("Вывод информации о полном имени сотрудников:");
+        employeeBook.printFullNames();
+
+        System.out.println("Вывод по отделам:");
+        employeeBook.printAllDepartments();
+
+        System.out.println("Вывод информации в соответствии с систомой налогооблажения:");
+        employeeBook.calcTaxes("PROPORTIONAL");
+        employeeBook.calcTaxes("PROGRESSIVE");
+
+        System.out.println("Средняя зарплата по отделам " + employeeBook.calcAvgSalary());
+        employeeBook.indexingSalaryDepartment(1, 13);
+        System.out.println("Индексация зарплат для отдела 1 выполнена");
+        employeeBook.printAllDepartmen();
+
+        System.out.println("Вывод информации о сотруднике с максимальной ЗП:");
+        employeeBook.maxSalaryDepartmen(1,70);
+
+        System.out.println("Вывод информации о не фиксированной ЗП:");
+        employeeBook.findEmployeesWithWageSalary(50000,1);
+
+
+
     }
 }
